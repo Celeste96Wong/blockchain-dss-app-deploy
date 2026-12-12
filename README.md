@@ -161,7 +161,7 @@ guidelines), this system collects the **minimum necessary identifying informatio
 
 - **Full Name** (required)
 - **Email** (required) — used to contact participants regarding this research
-- **Organisation/Affiliation** (optional) — used to help distinguish Academic vs Industry experts
+- **Organisation/Affiliation** (optional) — used to help identify the participant's organisation
 
 This identifying information is stored together with the response record in Vercel KV, but
 **any quotes, findings, or reports shared publicly will always be anonymised** — names and

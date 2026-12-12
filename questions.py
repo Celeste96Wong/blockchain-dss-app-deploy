@@ -48,13 +48,13 @@ CONSENT_PRIVACY_NOTE = (
 # Story shown at the top of the Consent page, before the Disclaimer and
 # Personal Data sections. Written to explain (a) who is asking and why,
 # and (b) what's in it for the person filling it in — separated into
-# academic-reviewer and industry-reviewer value propositions, since their
-# motivations for participating differ.
+# an invitation for industry experts and one for SME decision-makers,
+# since their reasons for participating differ.
 CONSENT_STORY = {
     "intro": (
-        "You're being asked to validate this because your expertise actually matters here — "
+        "You're being asked to take part because your perspective actually matters here — "
         "not as a formality, but because this system's rigour depends on people who can "
-        "properly evaluate it, whether from a research or an industry standpoint."
+        "properly evaluate it."
     ),
     "who_i_am": (
         "I'm a Master's student in AI at Asia Pacific University (APU), and this prototype is "
@@ -67,13 +67,18 @@ CONSENT_STORY = {
         "underlying model is calibrated and validated, including the fuzzy weighting "
         "structure this project has openly flagged as provisional."
     ),
-    "academic_value": (
-        "For academic reviewers, your input becomes part of the evidence base for a research "
-        "question that, to my knowledge, hasn't been properly answered yet, and you'll be "
-        "formally acknowledged in any resulting publication (if you're willing to)."
+    "industry_invite": (
+        "For industry experts: you are invited because you work with blockchain or software "
+        "development, and your professional judgement can help assess whether the questions, "
+        "weighting, and results of this tool are sound."
+    ),
+    "sme_invite": (
+        "For SME decision-makers: you are invited because you make or influence business "
+        "decisions in a small or medium-sized enterprise, and your experience shows whether "
+        "this tool is clear and useful for people without a technical background."
     ),
     "industry_value": (
-        "For industry reviewers, your name and role will be visibly connected to work that's "
+        "For industry experts, your name and role will be visibly connected to work that's "
         "actually useful — and depending on your position, that visibility could translate "
         "into real opportunities: if this project is presented at competitions or industry "
         "events, I'll be glad to introduce you (if you're willing to) to any SME that comes "
@@ -116,13 +121,13 @@ PROFILE_QUESTIONS = {
 }
 
 # Shown at the top of the Profile / Stage 1 / Stage 2 pages so that
-# Academic and Industry Experts know these questions are designed to
+# Industry Experts know these questions are designed to
 # simulate a typical SME user's journey through the system — not to ask
 # about the expert's own personal/organisational circumstances. This
 # ensures experts see exactly the same flow a real SME user would,
 # while still being able to answer meaningfully.
 PROFILE_EXPERT_NOTE = (
-    "If you're completing this as an Academic or Industry Expert, the questions below are "
+    "If you're completing this as an Industry Expert, the questions below are "
     "designed to simulate a typical SME user's experience — feel free to answer as if you "
     "were evaluating a hypothetical or familiar SME, or select the closest applicable "
     "options. This does not need to reflect your own personal employment."
@@ -131,7 +136,7 @@ PROFILE_EXPERT_NOTE = (
 STAGE_EXPERT_NOTE_EMPLOYMENT = PROFILE_EXPERT_NOTE
 
 STAGE_EXPERT_NOTE_ORGANISATION = (
-    "If you're completing this as an Academic or Industry Expert, the questions below are "
+    "If you're completing this as an Industry Expert, the questions below are "
     "designed to simulate a typical SME user's experience — feel free to answer as if you "
     "were evaluating a hypothetical or familiar SME, or select the closest applicable "
     "options. This does not need to reflect your own organisation."
