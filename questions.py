@@ -12,8 +12,8 @@ any application or calculation code.
 # Identifying information collected: preferred name, email, organisation
 # (required), and position (required). Per supervisor discussion, personal
 # data IS collected to enable participant contact — kept confidential (stored
-# with the response record, visible only to the researcher via /admin)
-# from response data and never published; only anonymised quotes/findings
+# with the response record, visible only to the researcher via /admin) and
+# never published; only anonymised quotes/findings
 # are shared publicly (subject to the C2 consent question below).
 CONSENT_IDENTITY_FIELDS = {
     "preferred_name": {"label": "Preferred Name", "required": True},
