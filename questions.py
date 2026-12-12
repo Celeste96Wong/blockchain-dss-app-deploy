@@ -58,14 +58,14 @@ CONSENT_STORY = {
     ),
     "who_i_am": (
         "I'm a Master's student in AI at Asia Pacific University (APU), and this prototype is "
-        "the core of my Final Year Project: a decision-support tool that helps non-technical "
+        "the core of my Master's dissertation: a decision-support tool that helps non-technical "
         "SME owners figure out — honestly — whether blockchain adoption makes sense for their "
         "business."
     ),
     "why_it_matters": (
-        "Your feedback doesn't just get filed away — it directly shapes how the system's "
-        "underlying model is calibrated and validated, including the fuzzy weighting "
-        "structure this project has openly flagged as provisional."
+        "Your feedback doesn't just get filed away — it helps evaluate the system's design, "
+        "including the fuzzy weighting structure this project has openly flagged as "
+        "provisional, and it will guide the next version."
     ),
     "industry_invite": (
         "For industry experts: you are invited because you work with blockchain or software "
@@ -77,16 +77,9 @@ CONSENT_STORY = {
         "decisions in a small or medium-sized enterprise, and your experience shows whether "
         "this tool is clear and useful for people without a technical background."
     ),
-    "industry_value": (
-        "For industry experts, your name and role will be visibly connected to work that's "
-        "actually useful — and depending on your position, that visibility could translate "
-        "into real opportunities: if this project is presented at competitions or industry "
-        "events, I'll be glad to introduce you (if you're willing to) to any SME that comes "
-        "out of it genuinely interested in blockchain adoption."
-    ),
     "closing": (
         "Just this assessment and a short feedback survey afterward — about 10–15 minutes "
-        "total. Thank you for lending your expertise to this."
+        "in total. Thank you for your time and experience."
     ),
 }
 
