@@ -118,3 +118,79 @@ details summary { cursor: pointer; font-weight: bold; color: var(--navy); }
 .dim-bar-track { flex: 1; background: var(--border); border-radius: 4px; height: 14px; overflow: hidden; }
 .dim-bar-fill { background: var(--amber); height: 100%; }
 .dim-value { width: 45px; font-size: 12px; text-align: right; }
+
+/* ============================================================
+   Save as PDF — screen toolbar + A4 print layout
+   ============================================================ */
+.print-toolbar { display: flex; justify-content: flex-end; margin: -20px 0 12px; }
+.print-toolbar .btn { padding: 6px 14px; font-size: 13px; }
+.print-header { display: none; }
+
+@media print {
+  @page { size: A4 portrait; margin: 20mm 18mm 20mm 18mm; }
+
+  html, body { background: #FFFFFF; }
+  body {
+    font-size: 11pt;
+    line-height: 1.4;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide navigation and interactive chrome */
+  .sidebar, .no-print, .btn, .btn-row, .flash { display: none !important; }
+
+  /* Use the full A4 text width (210mm - 36mm margins = 174mm) */
+  .app-shell { display: block; min-height: 0; }
+  .content { max-width: none; width: 100%; padding: 0; }
+
+  /* Print header on the first page */
+  .print-header {
+    display: block;
+    border-bottom: 1.5pt solid var(--amber);
+    padding-bottom: 6pt;
+    margin-bottom: 14pt;
+  }
+  .print-header-system { font-size: 9pt; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5pt; }
+  .print-header-page { font-size: 14pt; font-weight: bold; color: var(--navy); margin-top: 2pt; }
+  .print-header-meta { font-size: 8.5pt; color: var(--text-muted); margin-top: 2pt; }
+
+  h1 { font-size: 17pt; margin-top: 0; }
+  h2 { font-size: 13pt; margin-top: 14pt; break-after: avoid; page-break-after: avoid; }
+  .caption { font-size: 10pt; margin-bottom: 10pt; }
+
+  /* Keep each question / card / chart on one page */
+  .card, .question-block, .dim-bar-row, canvas, details {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .card { padding: 10pt 12pt; margin-bottom: 10pt; }
+  .question-block { margin-bottom: 10pt; }
+  label.option { padding: 3pt 8pt; margin: 2pt 0; }
+
+  /* Form fields: show the selected/typed value, without UI chrome */
+  input[type=text], input[type=email], select, textarea {
+    border: 1px solid #BFC5CC;
+    font-size: 10.5pt;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  textarea { min-height: 40pt; resize: none; }
+  select:disabled { color: var(--text-muted); }
+
+  /* Results page */
+  .metric { font-size: 22pt; }
+  #radarChart {
+    display: block;
+    width: 120mm !important;
+    height: auto !important;
+    max-height: 100mm;
+    margin: 6pt auto 10pt;
+  }
+  details summary { list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  .dim-label { width: 110pt; font-size: 10pt; }
+  .dim-value { font-size: 9.5pt; }
+
+  a { color: inherit; text-decoration: none; }
+}

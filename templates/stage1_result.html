@@ -4,7 +4,7 @@
 
 <div class="card">
   <div class="metric">{{ result.yes_count }} / {{ result.total_questions }} Yes</div>
-  <p>({{ (result.ratio * 100) | round(0) }}% suitability score)</p>
+  <p>({{ '%.1f' | format(result.yes_count / result.total_questions * 100) }}% suitability score)</p>
 </div>
 
 {% if result.gate_decision == "PROCEED" %}

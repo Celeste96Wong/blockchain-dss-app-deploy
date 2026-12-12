@@ -3,7 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blockchain Adoption Readiness Assessment</title>
+{#
+  Page identity is derived from the Flask endpoint, so every page gets a
+  correct sidebar highlight and a print header without each route having
+  to pass extra variables.
+#}
+{% set page_map = {
+  'consent': ('consent', 'Consent'),
+  'profile': ('profile', 'Business Profile'),
+  'stage1': ('stage1', 'Stage 1 · Suitability Screening'),
+  'stage1_result': ('stage1', 'Stage 1 · Suitability Result'),
+  'stage2': ('stage2', 'Stage 2 · Readiness Assessment'),
+  'results': ('results', 'Stage 3 · Readiness Report and Explanation'),
+  'validation_select': ('validation', 'Validation Survey'),
+  'validation_expert': ('validation', 'Validation Survey · Expert Validation'),
+  'validation_sme': ('validation', 'Validation Survey · SME User Testing'),
+  'done': ('done', 'Assessment Complete'),
+} %}
+{% set page_info = page_map.get(request.endpoint, ('', '')) %}
+{% set current_stage = current_stage or page_info[0] %}
+{% set page_title = page_info[1] %}
+<title>{% if page_title %}{{ page_title }} · {% endif %}Blockchain Adoption Readiness Assessment</title>
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -28,6 +48,14 @@
     <p class="disclaimer">This is a research prototype. Your identifying information is stored separately from your responses and is never published.</p>
   </aside>
   <main class="content">
+    <div class="print-toolbar no-print">
+      <button type="button" class="btn btn-secondary" onclick="window.print()">🖨 Save as PDF</button>
+    </div>
+    <header class="print-header">
+      <div class="print-header-system">Blockchain Adoption Readiness Assessment</div>
+      <div class="print-header-page">{{ page_title }}</div>
+      <div class="print-header-meta"><span id="print-timestamp"></span></div>
+    </header>
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
         {% for category, message in messages %}
@@ -38,5 +66,31 @@
     {% block content %}{% endblock %}
   </main>
 </div>
+<script>
+(function () {
+  "use strict";
+  var openedForPrint = [];
+  window.addEventListener("beforeprint", function () {
+    // Timestamp so each saved PDF records when the page was captured.
+    var ts = document.getElementById("print-timestamp");
+    if (ts) {
+      var d = new Date();
+      var pad = function (n) { return String(n).padStart(2, "0"); };
+      ts.textContent = "Printed " + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) +
+        " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+    }
+    // Expand collapsed sections (e.g. diagnostic details) so they appear in the PDF.
+    openedForPrint = [];
+    document.querySelectorAll("details:not([open])").forEach(function (el) {
+      el.setAttribute("open", "");
+      openedForPrint.push(el);
+    });
+  });
+  window.addEventListener("afterprint", function () {
+    openedForPrint.forEach(function (el) { el.removeAttribute("open"); });
+    openedForPrint = [];
+  });
+})();
+</script>
 </body>
 </html>

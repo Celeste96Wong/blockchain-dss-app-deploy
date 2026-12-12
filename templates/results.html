@@ -24,6 +24,8 @@ new Chart(ctx, {
     }]
   },
   options: {
+    animation: false,
+    maintainAspectRatio: true,
     scales: { r: { min: 0, max: 1, ticks: { stepSize: 0.25 } } },
     plugins: { legend: { display: false } }
   }
